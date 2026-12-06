@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Khushi ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e7, #ff9ebd, #ffe4ec);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.9);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 430px;
+    box-shadow: 0 10px 40px #d94b7b55;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #e73575;
+    margin: 15px 0;
+}
+
+p {
+    color: #754052;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#yes {
+    background: #ed4380;
+    color: white;
+}
+
+#no {
+    background: #eee;
+    color: #555;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    color: #e73575;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.floating {
+    position: absolute;
+    bottom: -30px;
+    animation: float 7s linear infinite;
+    opacity: .7;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">💗</div>
+
+    <h1>Hey Khushi! 🥹</h1>
+
+    <p>
+        I don't know how to explain this perfectly,
+        but there's something special about you.
+        <br><br>
+        Your smile, your nature and the way you are
+        make you genuinely special.
+        <br><br>
+        So today, I have one little question for you...
+    </p>
+
+    <h1>Will you be mine? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="accepted()">YES 💖</button>
+        <button id="no" onmouseover="runAway()" onclick="runAway()">NO 🙈</button>
+    </div>
+
+    <div id="result">
+        YAYYYYY! 😭❤️<br><br>
+        You just made my day, Khushi! 💗
+        <br><br>
+        I promise to keep smiling with you
+        and make beautiful memories together. 🫶
+        <br><br>
+        Sending you the biggest hug! 🤗
+    </div>
+</div>
+
+<script>
+function accepted() {
+    document.querySelector(".buttons").style.display = "none";
+    document.querySelector(".card p").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.querySelector(".heart").innerHTML = "💞";
+}
+
+function runAway() {
+    const no = document.getElementById("no");
+    no.style.position = "fixed";
+    no.style.left = Math.random() * (window.innerWidth - 90) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
